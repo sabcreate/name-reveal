@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Sashtik - Name Reveal</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: Georgia, "Times New Roman", serif;
+      background: linear-gradient(135deg, #fff8f0, #fdf0df, #fffaf5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #4a3428;
+      overflow: hidden;
+    }
+
+    .container {
+      width: 92%;
+      max-width: 600px;
+      text-align: center;
+      padding: 45px 25px;
+    }
+
+    .small-text {
+      font-family: Arial, sans-serif;
+      font-size: 13px;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: #9b7358;
+      margin-bottom: 25px;
+    }
+
+    .lock {
+      font-size: 55px;
+      margin-bottom: 20px;
+      animation: float 2.5s ease-in-out infinite;
+    }
+
+    h1 {
+      font-size: clamp(32px, 8vw, 52px);
+      font-weight: normal;
+      margin-bottom: 18px;
+      color: #5a3b2e;
+    }
+
+    .message {
+      font-family: Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.7;
+      color: #765c4d;
+      margin-bottom: 35px;
+    }
+
+    .date {
+      font-family: Arial, sans-serif;
+      font-size: 15px;
+      letter-spacing: 2px;
+      color: #9b7358;
+      margin-bottom: 25px;
+    }
+
+    .countdown {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    .time-box {
+      background: rgba(255,255,255,0.75);
+      border: 1px solid #ead7c5;
+      border-radius: 14px;
+      padding: 15px 12px;
+      min-width: 75px;
+      box-shadow: 0 8px 25px rgba(90, 59, 46, 0.08);
+    }
+
+    .number {
+      font-family: Arial, sans-serif;
+      font-size: 28px;
+      font-weight: bold;
+      color: #6b4735;
+    }
+
+    .label {
+      font-family: Arial, sans-serif;
+      font-size: 10px;
+      letter-spacing: 1px;
+      color: #a47c62;
+      margin-top: 5px;
+    }
+
+    .reveal {
+      display: none;
+      animation: reveal 1.5s ease forwards;
+    }
+
+    .reveal-star {
+      font-size: 45px;
+      margin-bottom: 20px;
+    }
+
+    .reveal-title {
+      font-family: Arial, sans-serif;
+      font-size: 13px;
+      letter-spacing: 5px;
+      text-transform: uppercase;
+      color: #9b7358;
+      margin-bottom: 20px;
+    }
+
+    .baby-name {
+      font-size: clamp(55px, 15vw, 90px);
+      letter-spacing: 6px;
+      color: #6b4735;
+      font-weight: normal;
+      margin-bottom: 20px;
+    }
+
+    .reveal-message {
+      font-family: Arial, sans-serif;
+      font-size: 17px;
+      color: #765c4d;
+      line-height: 1.7;
+    }
+
+    .footer {
+      margin-top: 45px;
+      font-family: Arial, sans-serif;
+      font-size: 12px;
+      color: #b0927d;
+      letter-spacing: 1px;
+    }
+
+    @keyframes float {
+      0%, 100% {
+        transform: translateY(0);
+      }
+
+      50% {
+        transform: translateY(-8px);
+      }
+    }
+
+    @keyframes reveal {
+      from {
+        opacity: 0;
+        transform: scale(0.85);
+      }
+
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    @media (max-width: 450px) {
+      .countdown {
+        gap: 6px;
+      }
+
+      .time-box {
+        min-width: 65px;
+        padding: 12px 7px;
+      }
+
+      .number {
+        font-size: 23px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+
+    <!-- COUNTDOWN SCREEN -->
+    <div id="countdownScreen">
+
+      <div class="small-text">
+        A Special Secret
+      </div>
+
+      <div class="lock">
+        🔐
+      </div>
+
+      <h1>A Little Name<br>Is Waiting...</h1>
+
+      <div class="message">
+        Our little prince is ready to receive his special name.<br>
+        But we're keeping it a secret for just a little longer.
+      </div>
+
+      <div class="date">
+        23 • 08 • 2026 &nbsp; | &nbsp; 10:00 AM
+      </div>
+
+      <div class="countdown">
+
+        <div class="time-box">
+          <div class="number" id="days">00</div>
+          <div class="label">DAYS</div>
+        </div>
+
+        <div class="time-box">
+          <div class="number" id="hours">00</div>
+          <div class="label">HOURS</div>
+        </div>
+
+        <div class="time-box">
+          <div class="number" id="minutes">00</div>
+          <div class="label">MINUTES</div>
+        </div>
+
+        <div class="time-box">
+          <div class="number" id="seconds">00</div>
+          <div class="label">SECONDS</div>
+        </div>
+
+      </div>
+
+      <div class="footer">
+        Come back when the countdown ends...
+      </div>
+
+    </div>
+
+
+    <!-- NAME REVEAL SCREEN -->
+    <div id="revealScreen" class="reveal">
+
+      <div class="reveal-star">
+        ✨
+      </div>
+
+      <div class="reveal-title">
+        The Wait Is Over
+      </div>
+
+      <div class="reveal-message">
+        Our little prince's name is
+      </div>
+
+      <div class="baby-name">
+        SASHTIK
+      </div>
+
+      <div class="reveal-message">
+        With lots of love ❤️
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <script>
+
+    // ==========================================
+    // REVEAL TIME
+    // 23 August 2026, 10:00 AM IST
+    // ==========================================
+
+    const revealDate = new Date("2026-08-23T10:00:00+05:30").getTime();
+
+
+    function updateCountdown() {
+
+      const now = new Date().getTime();
+
+      const difference = revealDate - now;
+
+
+      // If countdown is finished
+      if (difference <= 0) {
+
+        document.getElementById("countdownScreen").style.display = "none";
+
+        document.getElementById("revealScreen").style.display = "block";
+
+        return;
+      }
+
+
+      // Calculate time
+      const days = Math.floor(
+        difference / (1000 * 60 * 60 * 24)
+      );
+
+      const hours = Math.floor(
+        (difference / (1000 * 60 * 60)) % 24
+      );
+
+      const minutes = Math.floor(
+        (difference / (1000 * 60)) % 60
+      );
+
+      const seconds = Math.floor(
+        (difference / 1000) % 60
+      );
+
+
+      // Display countdown
+      document.getElementById("days").innerText =
+        String(days).padStart(2, "0");
+
+      document.getElementById("hours").innerText =
+        String(hours).padStart(2, "0");
+
+      document.getElementById("minutes").innerText =
+        String(minutes).padStart(2, "0");
+
+      document.getElementById("seconds").innerText =
+        String(seconds).padStart(2, "0");
+    }
+
+
+    // Run immediately
+    updateCountdown();
+
+    // Update every second
+    setInterval(updateCountdown, 1000);
+
+  </script>
+
+</body>
+</html>
